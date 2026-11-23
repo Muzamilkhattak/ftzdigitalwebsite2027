@@ -1,0 +1,11 @@
+# robots.txt for https://ftzdigital.com
+
+User-agent: *
+Allow: /
+
+# Disallow private and conversion confirmation pages
+Disallow: /thank-you.html
+Disallow: /next_thank_you/
+
+# Sitemap location
+Sitemap: https://ftzdigital.com/sitemap.xml

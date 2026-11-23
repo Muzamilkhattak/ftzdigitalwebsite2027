@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Thank You | FTZ Digital — 360° Digital Marketing Agency</title>
+  <meta name="description" content="Thank you for contacting FTZ Digital! We have received your submission and our growth team will review your project details and reach out within 24 hours.">
+  <link rel="icon" type="image/webp" href="ftzdigitalofficallogo.webp">
+  <link rel="apple-touch-icon" href="ftzdigitalofficallogo.webp">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========================================================
+       DESIGN TOKENS & RESET
+       ======================================================== */
+    :root {
+      --p: #155DFC;
+      --s: #0F172B;
+      --white: #FFFFFF;
+      --pl: color-mix(in srgb, #155DFC 62%, #fff);
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --f1: "Montserrat", sans-serif;
+      --f2: "Manrope", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100svh;
+      overflow: hidden;
+      background-color: var(--s);
+      color: var(--white);
+      font-family: var(--f2);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Fixed Brand Wordmark Top Center */
+    .brand-mark {
+      position: fixed;
+      top: calc(24px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      font-family: var(--f1);
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: opacity 0.3s ease;
+    }
+    .brand-mark:hover {
+      opacity: 0.85;
+    }
+    .brand-mark span.dot {
+      color: var(--pl);
+    }
+
+    /* Full-Screen Main Hero */
+    .hero {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background Glows */
+    .bg-glows {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        radial-gradient(55% 80% at 100% 22%, rgba(21, 93, 252, 0.40) 0%, transparent 70%),
+        radial-gradient(45% 55% at 0% 100%, rgba(21, 93, 252, 0.14) 0%, transparent 70%),
+        radial-gradient(40% 40% at 50% 38%, rgba(21, 93, 252, 0.24) 0%, transparent 70%);
+    }
+
+    /* Dotted Globe Canvas */
+    .globe-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Full-Screen Confetti Canvas */
+    .confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Foreground Content Stack */
+    .content-stack {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ========================================================
+       SUCCESS CHECK BADGE (The Hero Element)
+       ======================================================== */
+    .badge-container {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin-bottom: 38px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 3 Ripple Rings */
+    .badge-ripple {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(125, 166, 255, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: center;
+    }
+    .badge-ripple:nth-child(1) {
+      animation: ripple 3s ease-out infinite 2s;
+    }
+    .badge-ripple:nth-child(2) {
+      animation: ripple 3s ease-out infinite 3s;
+    }
+    .badge-ripple:nth-child(3) {
+      animation: ripple 3s ease-out infinite 4s;
+    }
+
+    @keyframes ripple {
+      0% {
+        transform: scale(0.7);
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(2.1);
+        opacity: 0;
+      }
+    }
+
+    /* Badge SVG Layers */
+    .badge-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.2s cubic-bezier(.22, 1, .36, 1);
+    }
+    .badge-container:active .badge-svg {
+      transform: scale(0.92);
+    }
+
+    /* a) Outer Ring (Drawn over 1.4s, delay 0.3s) */
+    .badge-outer-ring {
+      stroke: rgba(255, 255, 255, 0.35);
+      stroke-width: 2px;
+      fill: none;
+      stroke-dasharray: 352;
+      stroke-dashoffset: 352;
+      animation: drawOuterRing 1.4s cubic-bezier(.22, 1, .36, 1) 0.3s forwards;
+    }
+    @keyframes drawOuterRing {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* b) Solid Disc (Starts at scale 0, pops to 1 over 0.9s, delay 0.9s) */
+    .badge-disc {
+      fill: var(--p);
+      transform-origin: 60px 60px;
+      transform: scale(0);
+      filter: drop-shadow(0 0 26px rgba(21, 93, 252, 0.85));
+      animation: popDisc 0.9s cubic-bezier(.22, 1, .36, 1) 0.9s forwards;
+    }
+    @keyframes popDisc {
+      0% {
+        transform: scale(0);
+      }
+      70% {
+        transform: scale(1.08);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* c) Check Mark (Drawn over 0.7s, delay 1.4s) */
+    .badge-check-path {
+      stroke: var(--white);
+      stroke-width: 7px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 75;
+      stroke-dashoffset: 75;
+      animation: drawCheck 0.7s cubic-bezier(.22, 1, .36, 1) 1.4s forwards;
+    }
+    @keyframes drawCheck {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* ========================================================
+       HEADLINE & WORD-MASK REVEAL
+       ======================================================== */
+    .headline-container {
+      opacity: 0;
+      transform: translateY(44px) scale(0.97);
+      animation: revealHeadline 1s cubic-bezier(.22, 1, .36, 1) 0.2s forwards;
+      max-width: 900px;
+      width: 100%;
+    }
+    @keyframes revealHeadline {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .headline {
+      font-family: var(--f1);
+      font-weight: 500;
+      font-size: clamp(2.5rem, 6.6vw, 5.6rem);
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+      color: var(--white);
+    }
+
+    .headline-word-mask {
+      display: inline-block;
+      overflow: hidden;
+      padding-bottom: 0.14em;
+      margin-bottom: -0.14em;
+      vertical-align: top;
+    }
+
+    .headline-word {
+      display: inline-block;
+      transform: translateY(115%) rotate(6deg);
+      animation: revealWord 1s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+    @keyframes revealWord {
+      to {
+        transform: translateY(0) rotate(0deg);
+      }
+    }
+
+    /* Em Accent with Sweep */
+    .headline em {
+      font-style: italic;
+      font-weight: 500;
+      display: inline-block;
+    }
+    .headline em .headline-word {
+      background: linear-gradient(100deg, var(--pl) 0%, var(--white) 45%, var(--pl) 90%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: revealWord 1s cubic-bezier(.22, 1, .36, 1) forwards, sweepGradient 6s linear infinite;
+    }
+    @keyframes sweepGradient {
+      0% {
+        background-position: 0% 0%;
+      }
+      100% {
+        background-position: 200% 0%;
+      }
+    }
+
+    /* ========================================================
+       SENTENCE AND BUTTON
+       ======================================================== */
+    .subline {
+      font-family: var(--f2);
+      font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+      color: rgba(255, 255, 255, 0.70);
+      max-width: 460px;
+      margin: 24px auto 36px;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: revealStandard 1s cubic-bezier(.22, 1, .36, 1) 1.9s forwards;
+    }
+
+    .btn-wrap {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: revealStandard 1s cubic-bezier(.22, 1, .36, 1) 2.1s forwards;
+      display: inline-flex;
+      justify-content: center;
+      width: auto;
+    }
+
+    @keyframes revealStandard {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--p);
+      color: var(--white);
+      font-family: var(--f2);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: -0.01em;
+      padding: 14px 30px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 12px 36px rgba(21, 93, 252, 0.45);
+      position: relative;
+      overflow: hidden;
+      outline: none;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-home:focus-visible {
+      outline: 2px solid var(--pl);
+      outline-offset: 3px;
+    }
+
+    .btn-home:hover {
+      background-color: color-mix(in srgb, var(--p) 85%, var(--s) 15%);
+      box-shadow: 0 16px 44px rgba(21, 93, 252, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .btn-home:active {
+      transform: translateY(0);
+    }
+
+    /* Diagonal white shine sweeps across */
+    .btn-shine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.4) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.7s cubic-bezier(.22, 1, .36, 1);
+      pointer-events: none;
+    }
+    .btn-home:hover .btn-shine {
+      transform: translateX(120%);
+    }
+
+    /* Arrow Icon Nudge */
+    .btn-arrow {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(.22, 1, .36, 1);
+    }
+    .btn-home:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+
+    /* ========================================================
+       RESPONSIVE ADAPTATIONS
+       ======================================================== */
+    @media (max-width: 560px) {
+      .badge-container {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 30px;
+      }
+      .badge-ripple {
+        inset: 12px;
+      }
+      .btn-wrap {
+        width: 100%;
+        max-width: 320px;
+      }
+      .btn-home {
+        width: 100%;
+      }
+      .hero {
+        padding: 80px 20px 40px;
+      }
+    }
+
+    /* ========================================================
+       REDUCED MOTION PREFERENCES
+       ======================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      .badge-ripple {
+        display: none !important;
+      }
+      .badge-outer-ring,
+      .badge-disc,
+      .badge-check-path,
+      .headline-container,
+      .headline-word,
+      .subline,
+      .btn-wrap {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+      .headline em {
+        animation: none !important;
+      }
+    }
+  
+    /* ========================================================
+       SPEED-DIAL FLOATING CONTACT WIDGET (Call & WhatsApp)
+       ======================================================== */
+    .ftz-speeddial {
+      position: fixed;
+      right: 22px;
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Sub-Actions Menu */
+    .ftz-speeddial-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(16px) scale(0.92);
+      transform-origin: bottom right;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0.3s;
+    }
+
+    /* Open on hover or when .is-active */
+    .ftz-speeddial:hover .ftz-speeddial-menu,
+    .ftz-speeddial.is-active .ftz-speeddial-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Action Links */
+    .ftz-speeddial-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none !important;
+      cursor: pointer;
+      position: relative;
+    }
+
+    /* Text Pills */
+    .ftz-speeddial-label {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff !important;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+
+    .ftz-speeddial-action:hover .ftz-speeddial-label {
+      background: #0F172B;
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateX(-3px);
+    }
+
+    /* Action Icon Buttons */
+    .ftz-speeddial-icon-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #ffffff !important;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .ftz-btn-wa {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      box-shadow: 0 8px 24px -4px rgba(37, 211, 102, 0.55);
+    }
+
+    .ftz-btn-call {
+      background: linear-gradient(135deg, #155DFC 0%, #0c4ad4 100%);
+      box-shadow: 0 8px 24px -4px rgba(21, 93, 252, 0.55);
+    }
+
+    .ftz-speeddial-action:hover .ftz-speeddial-icon-btn {
+      transform: scale(1.12);
+    }
+
+    /* Main Trigger Button (Only Call Icon Visible) */
+    .ftz-speeddial-trigger {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      outline: none;
+      background: linear-gradient(135deg, #155DFC 0%, #0c4ad4 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 28px -4px rgba(21, 93, 252, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.18);
+      position: relative;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .ftz-speeddial-trigger:hover,
+    .ftz-speeddial.is-active .ftz-speeddial-trigger {
+      transform: scale(1.06);
+      box-shadow: 0 16px 36px -4px rgba(21, 93, 252, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Radar Pulse behind trigger */
+    .ftz-speeddial-pulse {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(21, 93, 252, 0.75);
+      opacity: 0;
+      animation: ftzDialPulse 2.4s infinite cubic-bezier(0.25, 1, 0.5, 1);
+      pointer-events: none;
+    }
+
+    .ftz-speeddial:hover .ftz-speeddial-pulse,
+    .ftz-speeddial.is-active .ftz-speeddial-pulse {
+      animation: none;
+      opacity: 0;
+    }
+
+    @keyframes ftzDialPulse {
+      0% {
+        transform: scale(0.92);
+        opacity: 0.8;
+      }
+      50% {
+        opacity: 0.4;
+      }
+      100% {
+        transform: scale(1.35);
+        opacity: 0;
+      }
+    }
+
+    /* Icon Swapping & Shake */
+    .ftz-speeddial-icon-wrap {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    .ftz-icon-phone {
+      position: absolute;
+      transition: all 0.3s ease;
+      animation: ftzPhoneShake 4.2s infinite ease-in-out;
+      transform-origin: center center;
+    }
+
+    .ftz-icon-close {
+      position: absolute;
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.7);
+      transition: all 0.3s ease;
+    }
+
+    .ftz-speeddial:hover .ftz-icon-phone,
+    .ftz-speeddial.is-active .ftz-icon-phone {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.7);
+      animation: none;
+    }
+
+    .ftz-speeddial:hover .ftz-icon-close,
+    .ftz-speeddial.is-active .ftz-icon-close {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    @keyframes ftzPhoneShake {
+      0%, 80%, 100% { transform: rotate(0deg); }
+      82% { transform: rotate(-14deg); }
+      85% { transform: rotate(14deg); }
+      88% { transform: rotate(-10deg); }
+      91% { transform: rotate(10deg); }
+      94% { transform: rotate(-4deg); }
+      97% { transform: rotate(0deg); }
+    }
+
+    /* Back To Top (.tp) Position */
+    .tp {
+      right: 22px !important;
+      bottom: calc(90px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    /* Hide when mobile menu is open */
+    body.menu-locked .ftz-speeddial,
+    body.menu-open .ftz-speeddial,
+    body.nav-active .ftz-speeddial {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
+    }
+
+    @media (max-width: 600px) {
+      .ftz-speeddial {
+        right: 18px;
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      }
+      .ftz-speeddial-trigger {
+        width: 50px;
+        height: 50px;
+      }
+      .ftz-speeddial-icon-btn {
+        width: 42px;
+        height: 42px;
+      }
+      .ftz-speeddial-label {
+        font-size: 12px;
+        padding: 5px 12px;
+      }
+      .tp {
+        right: 18px !important;
+        bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+        width: 46px !important;
+        height: 46px !important;
+      }
+    }
+
+</style>
+</head>
+<body>
+
+  <!-- Brand Wordmark Top Center -->
+  <a href="index.html" class="brand-mark" aria-label="FTZ Digital Home">
+    FTZ<span class="dot">.</span> Digital
+  </a>
+
+  <!-- Full-Screen Confetti Canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+  <main class="hero">
+    <!-- Background Glows Layer -->
+    <div class="bg-glows" aria-hidden="true"></div>
+
+    <!-- Dotted Globe Canvas -->
+    <canvas id="globe-canvas" class="globe-canvas" aria-hidden="true"></canvas>
+
+    <!-- Foreground Content Stack -->
+    <div class="content-stack">
+      
+      <!-- Success Check Badge -->
+      <div class="badge-container" id="check-badge" role="img" aria-label="Message sent" title="Click for celebration!">
+        <div class="badge-ripple"></div>
+        <div class="badge-ripple"></div>
+        <div class="badge-ripple"></div>
+        <svg class="badge-svg" viewBox="0 0 120 120">
+          <circle class="badge-outer-ring" cx="60" cy="60" r="56" />
+          <circle class="badge-disc" cx="60" cy="60" r="44" />
+          <path class="badge-check-path" d="M38 62l16 16 30-34" />
+        </svg>
+      </div>
+
+      <!-- Headline with Word Mask Reveal -->
+      <div class="headline-container">
+        <h1 class="headline" id="headline">
+          <span class="headline-word-mask"><span class="headline-word" style="animation-delay: 1.50s;">Thank</span></span>
+          <span class="headline-word-mask"><span class="headline-word" style="animation-delay: 1.57s;">you!</span></span>
+          <em>
+            <span class="headline-word-mask"><span class="headline-word" style="animation-delay: 1.64s;">We've</span></span>
+            <span class="headline-word-mask"><span class="headline-word" style="animation-delay: 1.71s;">got</span></span>
+            <span class="headline-word-mask"><span class="headline-word" style="animation-delay: 1.78s;">your</span></span>
+            <span class="headline-word-mask"><span class="headline-word" style="animation-delay: 1.85s;">message.</span></span>
+          </em><br>
+        </h1>
+      </div>
+
+      <!-- Subline Sentence -->
+      <p class="subline">
+        We'll reply within one business day.
+      </p>
+
+      <!-- Back to Home Button -->
+      <div class="btn-wrap">
+        <a href="index.html" class="btn-home">
+          <span class="btn-shine"></span>
+          <span>Back to home</span>
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    /* ========================================================
+       REDUCED MOTION CHECK
+       ======================================================== */
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ========================================================
+       POINTER PARALLAX STATE
+       ======================================================== */
+    const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
+    window.addEventListener('pointermove', (e) => {
+      mouse.targetX = (e.clientX / window.innerWidth) - 0.5;
+      mouse.targetY = (e.clientY / window.innerHeight) - 0.5;
+    }, { passive: true });
+
+    /* ========================================================
+       DOTTED GLOBE (CANVAS)
+       - Fibonacci sphere: 24,000 desktop / 9,000 mobile
+       - Depth buckets: Path2D batched rects
+       - 300 stars (140 mobile) with sinusoidal twinkle
+       ======================================================== */
+    (function initGlobe() {
+      const canvas = document.getElementById('globe-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 0, height = 0, dpr = 1;
+      let points = [];
+      let stars = [];
+      let numPoints = 24000;
+      let numStars = 300;
+
+      function resize() {
+        width = canvas.parentElement.clientWidth;
+        height = canvas.parentElement.clientHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.scale(dpr, dpr);
+
+        const isMobile = width < 760;
+        numPoints = isMobile ? 9000 : 24000;
+        numStars = isMobile ? 140 : 300;
+
+        // Generate Fibonacci sphere points
+        points = new Float32Array(numPoints * 3);
+        const phi = Math.PI * (3 - Math.sqrt(5)); // Golden angle ~ 2.39996
+        for (let i = 0; i < numPoints; i++) {
+          const y = 1 - (i / (numPoints - 1)) * 2;
+          const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
+          const theta = phi * i;
+          const x = Math.cos(theta) * radiusAtY;
+          const z = Math.sin(theta) * radiusAtY;
+          points[i * 3] = x;
+          points[i * 3 + 1] = y;
+          points[i * 3 + 2] = z;
+        }
+
+        // Generate twinkling background stars
+        stars = [];
+        for (let i = 0; i < numStars; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            speed: 0.8 + Math.random() * 2.2,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+
+      let startTime = performance.now();
+
+      function render(now) {
+        requestAnimationFrame(render);
+
+        // Smooth mouse lerp
+        mouse.x += (mouse.targetX - mouse.x) * 0.05;
+        mouse.y += (mouse.targetY - mouse.y) * 0.05;
+
+        const t = (now - startTime) * 0.001;
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Render Stars
+        ctx.fillStyle = '#9bbcff';
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const alpha = 0.25 + 0.15 * Math.sin(t * s.speed + s.phase);
+          ctx.globalAlpha = Math.max(0.1, Math.min(0.4, alpha));
+          ctx.fillRect(s.x, s.y, 1.2, 1.2);
+        }
+
+        // 2. Render Globe Points
+        const isMobile = width < 760;
+        const cx = (isMobile ? width * 0.72 : width * 0.8) - mouse.x * 30;
+        const cy = (isMobile ? height * 0.14 : height * 0.18) - mouse.y * 20;
+        const R = isMobile ? height * 0.75 : Math.max(width * 0.6, height * 0.9);
+
+        // Rotation speed slowed x0.1 if reduced motion
+        const speedMult = prefersReducedMotion ? 0.003 : 0.03;
+        const a = t * speedMult + mouse.x * 0.4;
+        const b = 0.55 + mouse.y * 0.2;
+
+        const cosA = Math.cos(a), sinA = Math.sin(a);
+        const cosB = Math.cos(b), sinB = Math.sin(b);
+
+        // Path2D buckets for batched drawing
+        const p1 = new Path2D(); // z < 0.4
+        const p2 = new Path2D(); // z < 0.75
+        const p3 = new Path2D(); // z >= 0.75
+
+        for (let i = 0; i < numPoints; i++) {
+          const idx = i * 3;
+          const x = points[idx];
+          const y = points[idx + 1];
+          const z = points[idx + 2];
+
+          // Rotate Y by angle a
+          const x1 = x * cosA + z * sinA;
+          const z1 = -x * sinA + z * cosA;
+
+          // Rotate X by tilt b
+          const y2 = y * cosB - z1 * sinB;
+          const z2 = y * sinB + z1 * cosB;
+
+          // Front hemisphere only
+          if (z2 <= 0) continue;
+
+          const px = cx + x1 * R;
+          const py = cy + y2 * R;
+
+          if (px < -2 || px > width + 2 || py < -2 || py > height + 2) continue;
+
+          if (z2 < 0.4) {
+            p1.rect(px, py, 0.9, 0.9);
+          } else if (z2 < 0.75) {
+            p2.rect(px, py, 1.1, 1.1);
+          } else {
+            p3.rect(px, py, 1.4, 1.4);
+          }
+        }
+
+        // Render batched buckets
+        ctx.fillStyle = '#8fb2ff';
+
+        ctx.globalAlpha = 0.22;
+        ctx.fill(p1);
+
+        ctx.globalAlpha = 0.42;
+        ctx.fill(p2);
+
+        ctx.globalAlpha = 0.70;
+        ctx.fill(p3);
+
+        ctx.globalAlpha = 1.0;
+      }
+
+      requestAnimationFrame(render);
+    })();
+
+    /* ========================================================
+       CONFETTI BURST ENGINE
+       - Full-screen canvas covering viewport
+       - 170 at 1.5s, 90 at 1.9s, 150 on badge click
+       - Gravity 0.28, drag 0.992, colors, rectangles & circles
+       ======================================================== */
+    (function initConfetti() {
+      if (prefersReducedMotion) return;
+
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 0, height = 0, dpr = 1;
+      let particles = [];
+      let isRunning = false;
+      const colors = ['#155DFC', '#7da6ff', '#ffffff', '#9bbcff', '#5b8cff'];
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.scale(dpr, dpr);
+      }
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+
+      function spawnBurst(count, originX, originY) {
+        if (prefersReducedMotion) return;
+
+        for (let i = 0; i < count; i++) {
+          // Angle: -90deg + (rand - 0.5) * PI * 1.4
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.4;
+          const speed = 7 + Math.random() * 11;
+          const isCircle = Math.random() < 0.3;
+          const w = 5 + Math.random() * 7;
+          const h = 3 + Math.random() * 5;
+
+          particles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            rotation: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.3,
+            w: w,
+            h: h,
+            isCircle: isCircle,
+            radius: h / 1.4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            life: 1.0
+          });
+        }
+
+        if (!isRunning) {
+          isRunning = true;
+          requestAnimationFrame(updateLoop);
+        }
+      }
+
+      function updateLoop() {
+        if (particles.length === 0) {
+          ctx.clearRect(0, 0, width, height);
+          isRunning = false;
+          return;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vy += 0.28; // Gravity
+          p.vx *= 0.992; // Drag
+          p.vy *= 0.992; // Drag
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.rotSpeed;
+          p.life -= 0.0045;
+
+          if (p.life <= 0 || p.y > height + 40) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+
+          if (p.isCircle) {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+
+          ctx.restore();
+        }
+
+        requestAnimationFrame(updateLoop);
+      }
+
+      function getBadgeCenter() {
+        const badge = document.getElementById('check-badge');
+        if (badge) {
+          const rect = badge.getBoundingClientRect();
+          return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+        }
+        return { x: window.innerWidth / 2, y: window.innerHeight * 0.35 };
+      }
+
+      // Schedule automated bursts
+      // 1. 170 particles at 1.5s
+      setTimeout(() => {
+        const c = getBadgeCenter();
+        spawnBurst(170, c.x, c.y);
+      }, 1500);
+
+      // 2. 90 more particles at 1.9s
+      setTimeout(() => {
+        const c = getBadgeCenter();
+        spawnBurst(90, c.x, c.y);
+      }, 1900);
+
+      // 3. 150 particles on badge click / tap
+      const badge = document.getElementById('check-badge');
+      if (badge) {
+        badge.addEventListener('click', () => {
+          const c = getBadgeCenter();
+          spawnBurst(150, c.x, c.y);
+        });
+      }
+
+      window.triggerConfetti = (count = 150) => {
+        const c = getBadgeCenter();
+        spawnBurst(count, c.x, c.y);
+      };
+    })();
+  </script>
+  <!-- Floating Speed-Dial Contact Widget (Call & WhatsApp) -->
+  <div class="ftz-speeddial" id="ftzSpeedDial">
+    <div class="ftz-speeddial-menu" id="ftzSpeedDialMenu" role="menu" aria-label="Quick Contact Options">
+      <!-- 1. WhatsApp Us -->
+      <a href="https://wa.me/923111134389" target="_blank" rel="noopener noreferrer" class="ftz-speeddial-action ftz-act-whatsapp" role="menuitem" aria-label="Chat with FTZ Digital on WhatsApp">
+        <span class="ftz-speeddial-label">WhatsApp Us</span>
+        <span class="ftz-speeddial-icon-btn ftz-btn-wa">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.41a8.174 8.174 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.188 8.188 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.77 2.71 4.3 3.79.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.11-.22-.17-.47-.3z"/>
+          </svg>
+        </span>
+      </a>
+
+      <!-- 2. Call Now -->
+      <a href="tel:+923111134389" class="ftz-speeddial-action ftz-act-call" role="menuitem" aria-label="Direct Phone Call to FTZ Digital">
+        <span class="ftz-speeddial-label">Call Now</span>
+        <span class="ftz-speeddial-icon-btn ftz-btn-call">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+          </svg>
+        </span>
+      </a>
+    </div>
+
+    <!-- Main Trigger Button (Only Call Icon Visible) -->
+    <button type="button" class="ftz-speeddial-trigger" id="ftzSpeedDialTrigger" aria-label="Quick contact menu" aria-haspopup="true" aria-expanded="false">
+      <span class="ftz-speeddial-pulse" aria-hidden="true"></span>
+      <span class="ftz-speeddial-icon-wrap">
+        <svg class="ftz-icon-phone" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+          <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+        </svg>
+        <svg class="ftz-icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </span>
+    </button>
+  </div>
+
+  <script>
+    (function() {
+      const dial = document.getElementById('ftzSpeedDial');
+      const trigger = document.getElementById('ftzSpeedDialTrigger');
+      if (!dial || !trigger) return;
+
+      trigger.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const expanded = dial.classList.toggle('is-active');
+        trigger.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!dial.contains(e.target)) {
+          dial.classList.remove('is-active');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && dial.classList.contains('is-active')) {
+          dial.classList.remove('is-active');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
